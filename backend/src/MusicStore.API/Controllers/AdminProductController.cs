@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using MusicStore.Application.DTOS.Products;
 using MusicStore.Application.Interface.Products.Services.admin;
 
+using System.Diagnostics;
 namespace MusicStore.API.Controllers
 {
     [Authorize(Roles = "Admin")]
@@ -74,20 +75,18 @@ namespace MusicStore.API.Controllers
             return Ok(product);
         }
         [HttpPut("{Id}")]
-        public async Task<IActionResult> Update(string Id, [FromForm] UpdateProductRequestDto request)
+        [Consumes("multipart/form-data")]
+        public async Task<ActionResult<ProductDto>> Update(string Id,[FromForm] UpdateProductRequestDto request)
         {
-            Console.WriteLine("========== FORM DATA ==========");
+            Console.WriteLine("UPDATE CONTROLLER REACHED!");
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-            foreach (var item in Request.Form)
-            {
-                Console.WriteLine($"{item.Key} = {item.Value}");
-            }
-
-            Console.WriteLine("========== ATTRIBUTES JSON ==========");
-            Console.WriteLine(request.AttributesJson);
+            // اطمینان از عدم تداخل Route و Form
+            if (!Request.HasFormContentType)
+                return BadRequest("Expected multipart/form-data.");
 
             var product = await _productService.UpdateAsync(Id, request);
-
             if (product == null)
                 return NotFound();
 

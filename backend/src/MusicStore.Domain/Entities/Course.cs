@@ -21,7 +21,7 @@ public class Course : BaseEntity
     public CourseLevel Level { get; set; }
 
     // اطلاعات نمایشی
-    public string? ThumbnailUrl { get; set; }
+    public string? ThumbnailId { get; set; }
 
     public int DurationInMinutes { get; set; }
 

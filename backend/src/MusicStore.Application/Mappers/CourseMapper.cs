@@ -18,7 +18,7 @@ namespace MusicStore.Application.Mappers
                 Slug = course.Slug,
                 Level = course.Level,
                 CategoryId = course.CategoryId,
-                ThumbnailUrl = course.ThumbnailUrl,
+                ThumbnailUrl = course.ThumbnailId,
                 DurationInMinutes = course.DurationInMinutes,
                 SpotPlayerCourseId = course.SpotPlayerCourseId,
                 IsPublished = course.IsPublished,

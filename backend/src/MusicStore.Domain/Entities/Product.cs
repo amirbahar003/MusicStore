@@ -23,7 +23,9 @@ public class Product : BaseEntity
     [BsonRepresentation(BsonType.ObjectId)]
     public string CategoryId { get; set; } = string.Empty;
 
+
     // ویژگی‌های اختصاصی هر ساز یا لوازم جانبی (مثلاً جنس چوب، تعداد خرک، کوک یا نوع مضراب)
+    [BsonDictionaryOptions(MongoDB.Bson.Serialization.Options.DictionaryRepresentation.Document)]
     public Dictionary<string, string> Attributes { get; set; } = new();
 
     public bool IsActive { get; set; } = true;

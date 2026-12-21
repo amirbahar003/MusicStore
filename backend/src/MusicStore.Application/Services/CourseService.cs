@@ -165,7 +165,7 @@ namespace MusicStore.Application.Services
                 DiscountPrice = courseDto.DiscountPrice,
                 Slug = await GenerateUniqueSlugAsync(courseDto.Title),
                 Level = courseDto.Level,
-                ThumbnailUrl = courseDto.ThumbnailUrl,
+                ThumbnailId = courseDto.ThumbnailUrl,
                 DurationInMinutes = courseDto.DurationInMinutes,
                 SpotPlayerCourseId = courseDto.SpotPlayerCourseId,
                 IsPublished = courseDto.IsPublished,
@@ -220,7 +220,7 @@ namespace MusicStore.Application.Services
             course.DiscountPrice = courseDto.DiscountPrice;
             course.Slug = await GenerateUniqueSlugAsync(courseDto.Title,Id);
             course.Level = courseDto.Level;
-            course.ThumbnailUrl = courseDto.ThumbnailUrl;
+            course.ThumbnailId = courseDto.ThumbnailUrl;
             course.DurationInMinutes = courseDto.DurationInMinutes;
             course.SpotPlayerCourseId = courseDto.SpotPlayerCourseId;
             course.IsPublished = courseDto.IsPublished;

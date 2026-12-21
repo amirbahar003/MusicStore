@@ -103,21 +103,38 @@ namespace MusicStore.Application.Services.Products.Admin
             return ProductMapper.ToDto(product);
         }
 
-        public async Task<ProductDto?> UpdateAsync(string Id, UpdateProductRequestDto request)
+
+        public async Task<ProductDto?> UpdateAsync(string id, UpdateProductRequestDto request)
         {
-            var product = await _productRepository.GetByIdAsync(Id);
+            var product = await _productRepository.GetByIdAsync(id);
 
             if (product == null)
                 return null;
-            Console.WriteLine($"Received AttributesJson: {request.AttributesJson}");
-            Console.WriteLine($"AttributesJson is null: {request.AttributesJson == null}");
 
-            // نگهداری تصاویر قبلی
-            var oldImageIds = product.ImageIds.ToList();
+            var oldImageIds = product.ImageIds?.ToList() ?? new List<string>();
 
             var keepImageIds = request.KeepImageIds == null
                 ? oldImageIds
                 : oldImageIds.Intersect(request.KeepImageIds).ToList();
+
+            // Parse کردن AttributesJson
+            Dictionary<string, string>? parsedAttributes = null;
+
+            if (!string.IsNullOrWhiteSpace(request.AttributesJson) &&
+                !string.Equals(
+                    request.AttributesJson.Trim(),
+                    "null",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                parsedAttributes = ParseAttributes(request.AttributesJson);
+
+          
+
+                foreach (var attribute in parsedAttributes)
+                {
+                    Console.WriteLine($"{attribute.Key} = {attribute.Value}");
+                }
+            }
 
             // آپلود تصاویر جدید
             var newImageIds = new List<string>();
@@ -126,7 +143,7 @@ namespace MusicStore.Application.Services.Products.Admin
             {
                 foreach (var image in request.NewImages)
                 {
-                    if (image.Length > 0)
+                    if (image is { Length: > 0 })
                     {
                         var imageId = await _fileStorageService.UploadFileAsync(image);
                         newImageIds.Add(imageId);
@@ -134,39 +151,36 @@ namespace MusicStore.Application.Services.Products.Admin
                 }
             }
 
-            // ویرایش اطلاعات محصول
-            product.Title = request.Title.Trim();
+            // به‌روزرسانی اطلاعات محصول
+            var title = (request.Title ?? product.Title ?? string.Empty).Trim();
 
-            product.Slug = await GenerateUniqueSlugAsync(request.Title, Id);
-
+            product.Title = title;
+            product.Slug = await GenerateUniqueSlugAsync(title, id);
             product.Description = request.Description;
             product.Price = request.Price;
             product.DiscountPrice = request.DiscountPrice;
             product.Stock = request.Stock;
             product.CategoryId = request.CategoryId;
 
-            if (request.AttributesJson != null)
+            // جایگزینی ویژگی‌های محصول در صورت ارسال JSON
+            if (parsedAttributes != null)
             {
-                product.Attributes = ParseAttributes(request.AttributesJson);
-                Console.WriteLine("========== PARSED ATTRIBUTES ==========");
-
-                foreach (var attribute in product.Attributes)
-                {
-                    Console.WriteLine($"{attribute.Key} = {attribute.Value}");
-                }
+                product.Attributes = parsedAttributes;
             }
+
             product.IsActive = request.IsActive;
 
             // به‌روزرسانی تصاویر
-            product.ImageIds = keepImageIds.Concat(newImageIds).ToList();
+            product.ImageIds = keepImageIds
+                .Concat(newImageIds)
+                .ToList();
 
             product.UpdatedAt = DateTime.UtcNow;
 
-            // ذخیره تغییرات
+            // ذخیره در MongoDB
             var updated = await _productRepository.UpdateAsync(product);
 
-            Console.WriteLine($"Received AttributesJson: {request.AttributesJson}");
-            Console.WriteLine($"AttributesJson is null: {request.AttributesJson == null}");
+          
 
             if (!updated)
             {
@@ -178,8 +192,10 @@ namespace MusicStore.Application.Services.Products.Admin
                 return null;
             }
 
-            // حذف تصاویر قدیمی استفاده‌نشده
-            var removedImageIds = oldImageIds.Except(keepImageIds).ToList();
+            // حذف تصاویر قدیمی که دیگر استفاده نمی‌شوند
+            var removedImageIds = oldImageIds
+                .Except(keepImageIds)
+                .ToList();
 
             foreach (var imageId in removedImageIds)
             {
@@ -189,6 +205,8 @@ namespace MusicStore.Application.Services.Products.Admin
             return ProductMapper.ToDto(product);
         }
 
+
+
         public async Task<bool> DeleteAsync(string Id)
         {
             // 1. دریافت محصول
@@ -197,20 +215,26 @@ namespace MusicStore.Application.Services.Products.Admin
             if (product == null)
                 return false;
 
-            // 2. حذف محصول از دیتابیس
+            // 2. حذف محصول از MongoDB
             var deleted = await _productRepository.DeleteAsync(Id);
 
             if (!deleted)
                 return false;
 
-            // 3. حذف تصاویر محصول
-            foreach (var imageId in product.ImageIds)
+            // 3. حذف تصاویر محصول از GridFS
+            var imageIds = product.ImageIds?
+                .Where(id => !string.IsNullOrWhiteSpace(id))
+                .Distinct()
+                .ToList() ?? new List<string>();
+
+            foreach (var imageId in imageIds)
             {
                 await _fileStorageService.DeleteAsync(imageId);
             }
 
             return true;
         }
+
 
         public async Task<IEnumerable<ProductDto>> GetAllAsync()
         {

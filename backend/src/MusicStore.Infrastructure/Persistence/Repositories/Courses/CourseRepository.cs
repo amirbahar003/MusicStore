@@ -9,7 +9,7 @@ using MusicStore.Application.Exrensions;
 using MusicStore.Application.Interface.Courses.Repositories;
 using MusicStore.Domain.Entities;
 
-namespace MusicStore.Infrastructure.Persistence.Repositories
+namespace MusicStore.Infrastructure.Persistence.Repositories.Courses
 {
     public class CourseRepository : ICourseRepository
     {
@@ -137,7 +137,7 @@ namespace MusicStore.Infrastructure.Persistence.Repositories
                     break;
             }
 
-      
+
 
 
             if (request.MinPrice.HasValue)

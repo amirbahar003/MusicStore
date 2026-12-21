@@ -12,6 +12,7 @@ using MusicStore.Application.Interface.Products.Repositories;
 using MusicStore.Application.Interface.Users.Repository;
 using MusicStore.Infrastructure.Persistence;
 using MusicStore.Infrastructure.Persistence.Repositories;
+using MusicStore.Infrastructure.Persistence.Repositories.Courses;
 using MusicStore.Infrastructure.Persistence.Repositories.Products;
 using MusicStore.Infrastructure.Services;
 using MusicStore.Infrastructure.Services.File;
