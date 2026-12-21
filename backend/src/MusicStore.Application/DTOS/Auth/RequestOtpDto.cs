@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MusicStore.Application.DTOS.Auth
+{
+    public class RequestOtpDto
+    {
+        public string MobileNumber { get; set; } = string.Empty;
+    }
+}
