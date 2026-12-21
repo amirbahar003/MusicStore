@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #080D0B;
+  --bg-deep-forest: #101D17;
+  --brand-dark-emerald: #163D2D;
+  --brand-muted-emerald: #286447;
+  --accent-champagne-gold: #C5A46D;
+  --text-warm-ivory: #F0EBDD;
+  --text-secondary: #A6AEA8;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-warm-ivory);
+}
+
+@layer components {
+  .hero-atelier-surface {
+    position: relative;
+    background-color: #080D0B;
+  }
+
+  .hero-atelier-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 85% 65% at 78% 22%, rgba(16, 29, 23, 0.65), transparent 72%),
+      radial-gradient(ellipse 70% 60% at 22% 82%, rgba(22, 61, 45, 0.24), transparent 75%),
+      repeating-linear-gradient(115deg,
+        rgba(16, 29, 23, 0.08) 0px,
+        rgba(16, 29, 23, 0.08) 2px,
+        transparent 2px,
+        transparent 8px),
+      repeating-linear-gradient(25deg,
+        rgba(240, 235, 221, 0.022) 0px,
+        rgba(240, 235, 221, 0.022) 1px,
+        transparent 1px,
+        transparent 12px);
+  }
+
+  .hero-grain-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.075;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='atelierGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23atelierGrain)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-atelier-surface::before,
+  .hero-grain-layer {
+    opacity: 0.035;
+  }
+
+}
+
+
+
+@keyframes searchModalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: blur(8px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.search-modal-enter {
+  animation: searchModalEnter 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-modal-enter {
+    animation: none;
+  }
+}
+
+
+
+
+@keyframes glass-shine {
+  0% {
+    left: -50%;
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 0.85;
+  }
+
+  18% {
+    left: 130%;
+    opacity: 0.85;
+  }
+
+  22% {
+    opacity: 0;
+  }
+
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+
+
+.glass-shine {
+  animation: glass-shine 7s ease-in-out infinite;
+}
+
+
+
+
+/* Roadmap Scroll Reveal Animation */
+
+.roadmap-reveal {
+  opacity: 0;
+  transform: translateY(55px) scale(0.97);
+  filter: blur(5px);
+
+  transition:
+    opacity 1000ms ease,
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms ease;
+
+  will-change: opacity, transform, filter;
+}
+
+.roadmap-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
