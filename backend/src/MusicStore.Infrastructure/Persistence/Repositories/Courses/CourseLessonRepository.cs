@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MongoDB.Driver;
 using MusicStore.Application.Exrensions;
-using MusicStore.Application.Interface.Courses.Repositories;
+using MusicStore.Application.Interface.Courses.Repositories.Lessons;
 using MusicStore.Domain.Entities;
 
 namespace MusicStore.Infrastructure.Persistence.Repositories.Courses

@@ -4,7 +4,7 @@ using System.Linq;
 
 using MongoDB.Driver;
 using MusicStore.Application.Exrensions;
-using MusicStore.Application.Interface.Courses.Repositories;
+using MusicStore.Application.Interface.Courses.Repositories.Stages;
 using MusicStore.Domain.Entities;
 
 namespace MusicStore.Infrastructure.Persistence.Repositories.Courses

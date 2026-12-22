@@ -1,6 +1,8 @@
 ﻿using MusicStore.Application.DTOS.Courses.Stages;
 using MusicStore.Application.Exrensions;
 using MusicStore.Application.Interface.Courses.Repositories;
+using MusicStore.Application.Interface.Courses.Repositories.Sections;
+using MusicStore.Application.Interface.Courses.Repositories.Stages;
 using MusicStore.Application.Interface.Courses.Services.Stages;
 using MusicStore.Application.Mappers;
 using MusicStore.Application.Mappers.Courses.Stages;

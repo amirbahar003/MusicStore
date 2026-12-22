@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MusicStore.Domain.Entities;
 
-namespace MusicStore.Application.Interface.Courses.Repositories
+namespace MusicStore.Application.Interface.Courses.Repositories.Lessons
 {
     public interface ICourseLessonRepository
     {

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using MusicStore.Application.Interface.Courses.Services;
 using MusicStore.Application.DTOS.Courses;
 
-namespace MusicStore.API.Controllers;
+namespace MusicStore.API.Controllers.Courses;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -61,7 +61,7 @@ public class CoursesController : ControllerBase
 
         return CreatedAtAction(
             nameof(GetById),
-            new { Id = course.Id },
+            new { course.Id },
             course
         );
     }
