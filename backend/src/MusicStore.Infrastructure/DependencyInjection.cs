@@ -47,6 +47,9 @@ namespace MusicStore.Infrastructure
             services.AddScoped<ISmsService, FakeSmsService>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IFileStorageService, GridFsFileStorageService>();
+            services.AddScoped<ICourseStageRepository, CourseStageRepository>();
+            services.AddScoped<ICourseSectionRepository, CourseSectionRepository>();
+            services.AddScoped<ICourseLessonRepository, CourseLessonRepository>();
 
             return services;
         }

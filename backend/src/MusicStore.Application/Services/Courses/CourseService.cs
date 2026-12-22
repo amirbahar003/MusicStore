@@ -10,12 +10,12 @@ using MusicStore.Application.Interface.Categories.Repositories;
 using MusicStore.Application.Interface.Courses.Repositories;
 using MusicStore.Application.Interface.Courses.Services;
 using MusicStore.Application.Interface.Users.Repository;
-using MusicStore.Application.Mappers;
+using MusicStore.Application.Mappers.Courses;
 using MusicStore.Domain.Common.Utilities;
 using MusicStore.Domain.Entities;
 using MusicStore.Domain.Enums;
 
-namespace MusicStore.Application.Services
+namespace MusicStore.Application.Services.Courses
 {
     public class CourseService : ICourseService
     {
@@ -46,7 +46,7 @@ namespace MusicStore.Application.Services
         }
 
 
-        private async Task<string> GenerateUniqueSlugAsync(string title,string? currentCourseId = null)
+        private async Task<string> GenerateUniqueSlugAsync(string title, string? currentCourseId = null)
         {
             var baseSlug = SlugGenerator.Generate(title);
 
@@ -55,7 +55,7 @@ namespace MusicStore.Application.Services
 
             while (true)
             {
-                var existingCourse =await _courseRepository.GetBySlugAsync(slug);
+                var existingCourse = await _courseRepository.GetBySlugAsync(slug);
 
                 if (existingCourse == null ||
                     existingCourse.Id == currentCourseId)
@@ -143,7 +143,7 @@ namespace MusicStore.Application.Services
         {
             var allCourses = await _courseRepository.GetAllAsync();
 
-            var prerequisiteIds =courseDto.PrerequisiteCourseIds ?? new List<string>();
+            var prerequisiteIds = courseDto.PrerequisiteCourseIds ?? new List<string>();
 
             if (!string.IsNullOrWhiteSpace(courseDto.CategoryId))
             {
@@ -171,7 +171,7 @@ namespace MusicStore.Application.Services
                 IsPublished = courseDto.IsPublished,
                 InstructorId = courseDto.InstructorId,
                 PrerequisiteCourseIds = prerequisiteIds,
-                CategoryId=courseDto.CategoryId
+                CategoryId = courseDto.CategoryId
             };
 
             ValidatePrerequisites(
@@ -185,7 +185,7 @@ namespace MusicStore.Application.Services
         }
 
         // ویرایش دوره
-        public async Task<CourseResponseDto> UpdateAsync( string Id,UpdateCourseDto courseDto)
+        public async Task<CourseResponseDto> UpdateAsync(string Id, UpdateCourseDto courseDto)
         {
             var course = await _courseRepository.GetByIdAsync(Id);
 
@@ -207,7 +207,7 @@ namespace MusicStore.Application.Services
 
             var allCourses = await _courseRepository.GetAllAsync();
 
-            var prerequisiteIds =courseDto.PrerequisiteCourseIds ?? new List<string>();
+            var prerequisiteIds = courseDto.PrerequisiteCourseIds ?? new List<string>();
 
             ValidatePrerequisites(
                 Id,
@@ -218,7 +218,7 @@ namespace MusicStore.Application.Services
             course.Description = courseDto.Description;
             course.Price = courseDto.Price;
             course.DiscountPrice = courseDto.DiscountPrice;
-            course.Slug = await GenerateUniqueSlugAsync(courseDto.Title,Id);
+            course.Slug = await GenerateUniqueSlugAsync(courseDto.Title, Id);
             course.Level = courseDto.Level;
             course.ThumbnailId = courseDto.ThumbnailUrl;
             course.DurationInMinutes = courseDto.DurationInMinutes;

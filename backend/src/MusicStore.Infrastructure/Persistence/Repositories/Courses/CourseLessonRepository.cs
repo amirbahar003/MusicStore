@@ -24,10 +24,10 @@ namespace MusicStore.Infrastructure.Persistence.Repositories.Courses
             await _courseLessons.InsertOneAsync(lesson);
         }
 
-        public async Task DeleteAsync(string id)
+        public async Task DeleteAsync(string Id)
         {
             var result = await _courseLessons.DeleteOneAsync(
-                lesson => lesson.Id == id
+                lesson => lesson.Id == Id
             );
 
             if (result.DeletedCount == 0)

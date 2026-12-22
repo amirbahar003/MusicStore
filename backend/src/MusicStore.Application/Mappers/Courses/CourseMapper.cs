@@ -1,8 +1,7 @@
-﻿
-using MusicStore.Application.DTOS.Courses;
+﻿using MusicStore.Application.DTOS.Courses;
 using MusicStore.Domain.Entities;
 
-namespace MusicStore.Application.Mappers
+namespace MusicStore.Application.Mappers.Courses
 {
     public static class CourseMapper
     {
