@@ -9,11 +9,23 @@ export default function HomePage() {
     };
 
     return (
-        <div className="hero-atelier-surface min-h-screen bg-gradient-to-br from-[#211B15] via-[#10271E] to-[#71816D] text-[#F0EBDD]">
-            <div className="hero-grain-layer" aria-hidden="true" />
+        <div
+            className="
+            hero-atelier-surface
+            relative
+            min-h-screen
+            overflow-hidden
+            bg-[#080D0B]
+            text-[#F0EBDD]
+        "
+        >
+            {/* Background Texture */}
+            <div className="hero-grain-layer pointer-events-none" aria-hidden="true" />
 
+            {/* Main Content */}
             <div className="relative z-10">
                 <Header cartCount={2} onSearch={handleSearch} />
+
                 <main>
                     <HeroSection />
                 </main>

@@ -1,25 +1,53 @@
 @import "tailwindcss";
 
+/* ========================================
+   MUSIC STORE — LUXURY MUSIC ATELIER
+   DARK EMERALD DESIGN SYSTEM
+======================================== */
+
 :root {
-  --bg-obsidian: #080D0B;
+  --bg-obsidian: #101D17;
   --bg-deep-forest: #101D17;
+
   --brand-dark-emerald: #163D2D;
   --brand-muted-emerald: #286447;
+
   --accent-champagne-gold: #C5A46D;
+
   --text-warm-ivory: #F0EBDD;
   --text-secondary: #A6AEA8;
 }
 
+/* ========================================
+   GLOBAL BACKGROUND
+======================================== */
+
+html {
+  min-height: 100%;
+  background-color: #101D17;
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: var(--bg-obsidian);
+  min-height: 100vh;
+  margin: 0;
+  background-color: #101D17;
   color: var(--text-warm-ivory);
 }
+
+/* ========================================
+   HERO ATELIER BACKGROUND
+======================================== */
 
 @layer components {
   .hero-atelier-surface {
     position: relative;
-    background-color: #080D0B;
+    min-height: 100vh;
+    background-color: #101D17;
+    isolation: isolate;
   }
+
+  /* Background Overlay */
 
   .hero-atelier-surface::before {
     content: "";
@@ -27,31 +55,27 @@ body {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image:
-      radial-gradient(ellipse 85% 65% at 78% 22%, rgba(16, 29, 23, 0.65), transparent 72%),
-      radial-gradient(ellipse 70% 60% at 22% 82%, rgba(22, 61, 45, 0.24), transparent 75%),
-      repeating-linear-gradient(115deg,
-        rgba(16, 29, 23, 0.08) 0px,
-        rgba(16, 29, 23, 0.08) 2px,
-        transparent 2px,
-        transparent 8px),
-      repeating-linear-gradient(25deg,
-        rgba(240, 235, 221, 0.022) 0px,
-        rgba(240, 235, 221, 0.022) 1px,
-        transparent 1px,
-        transparent 12px);
+    background: none;
   }
+
+  /* Subtle Film Grain Texture */
 
   .hero-grain-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    opacity: 0.075;
+    opacity: 0.045;
+
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='atelierGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23atelierGrain)'/%3E%3C/svg%3E");
+
     background-size: 180px 180px;
   }
 }
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -59,10 +83,11 @@ body {
   .hero-grain-layer {
     opacity: 0.035;
   }
-
 }
 
-
+/* ========================================
+   SEARCH MODAL ANIMATION
+======================================== */
 
 @keyframes searchModalEnter {
   0% {
@@ -95,8 +120,9 @@ body {
   }
 }
 
-
-
+/* ========================================
+   GLASS SHINE ANIMATION
+======================================== */
 
 @keyframes glass-shine {
   0% {
@@ -123,16 +149,13 @@ body {
   }
 }
 
-
-
 .glass-shine {
   animation: glass-shine 7s ease-in-out infinite;
 }
 
-
-
-
-/* Roadmap Scroll Reveal Animation */
+/* ========================================
+   ROADMAP SCROLL REVEAL
+======================================== */
 
 .roadmap-reveal {
   opacity: 0;
@@ -159,5 +182,56 @@ body {
     transform: none;
     filter: none;
     transition: none;
+  }
+}
+
+/* ========================================
+   TESTIMONIALS INFINITE MARQUEE
+======================================== */
+
+@keyframes scrollUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-scroll-up {
+  animation: scrollUp 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-scroll-down {
+  animation: scrollDown 28s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on Hover */
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Respect Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-scroll-up,
+  .animate-scroll-down {
+    animation: none !important;
+    transform: none !important;
   }
 }
